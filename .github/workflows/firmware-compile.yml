@@ -1,0 +1,23 @@
+name: ESP32 firmware compile check (manual)
+
+# Optional, manual only. Compiles the reference firmware with PlatinumM50Remote's PlatformIO config.
+# A green run proves ONLY that the sketch compiles – it says nothing about behaviour on real hardware.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Compile
+        run: pio run --project-dir firmware/bridge_esp32
